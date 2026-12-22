@@ -1,1 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de Janela V5</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #eef2f6;
+  font: 16px Arial;
+  color: #172b40;
+}
+main {
+  max-width: 440px;
+  margin: 24px auto;
+  padding: 24px;
+  background: white;
+  border-top: 4px solid #e30613;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px #0001;
+}
+canvas {
+  width: 100%;
+  height: auto;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #e30613;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+#status { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<main>
+  <h2>Teste de Janela V5</h2>
+  <p>GitHub Pages - Teste experimental</p>
+  <canvas id="stamp" width="1000" height="400"></canvas>
+  <button id="copy">Copiar carimbo</button>
+  <p id="status" role="status"></p>
+</main>
+
+<script>
+const canvas = document.getElementById('stamp');
+const c = canvas.getContext('2d');
+const status = document.getElementById('status');
+
+c.fillStyle = 'white';
+c.fillRect(0, 0, 1000, 400);
+
+c.strokeStyle = '#00843d';
+c.lineWidth = 8;
+c.strokeRect(5, 5, 990, 390);
+
+c.fillStyle = '#00843d';
+c.fillRect(16, 16, 235, 368);
+
+c.strokeStyle = 'white';
+c.lineWidth = 25;
+c.lineCap = 'round';
+c.lineJoin = 'round';
+c.beginPath();
+c.moveTo(65, 205);
+c.lineTo(115, 260);
+c.lineTo(205, 130);
+c.stroke();
+
+c.font = 'bold 64px Arial';
+c.fillText('APROVADO', 290, 145);
+
+c.fillStyle = '#222';
+c.font = '32px Arial';
+c.fillText('CARIMBO EXPERIMENTAL V5', 290, 225);
+c.fillText('SEM VALIDADE DOCUMENTAL', 290, 285);
+
+document.getElementById('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        'image/png': new Promise((resolve, reject) => {
+          canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error('Imagem indisponível'));
+          }, 'image/png');
+        })
+      })
+    ]);
+
+    status.style.color = '#00843d';
+    status.textContent =
+      'Imagem copiada! Pressione Ctrl+V no PDF.';
+  } catch (e) {
+    status.style.color = '#b91c1c';
+    status.textContent = e.name + ': ' + e.message;
+  }
+};
+</script>
+
+</body>
+</html>
